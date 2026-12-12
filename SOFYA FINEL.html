@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOFYA | سوفيا - العناية بسيارتك لحد عندك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --white: #FFFFFF;
+            --dark-blue: #082D50;
+            --darker-blue: #051E36;
+            --light-blue: #1686D9;
+            --yellow: #FFC107;
+            --wa-green: #25D366;
+            --text-gray: #64748B;
+            --bg-light: #F1F5F9;
+            --border-color: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--white);
+            color: var(--dark-blue);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--dark-blue);
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .nav-cta {
+            background: var(--wa-green);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3); }
+        .nav-cta svg { width: 16px; height: 16px; fill: white; }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--darker-blue) 0%, var(--dark-blue) 100%);
+            padding: 120px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(22, 134, 217, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .hero-text { color: white; animation: fadeInUp 1s ease; }
+
+        .hero h1 {
+            font-size: 46px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span { color: var(--yellow); }
+
+        .hero-desc {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .hero-catchphrase {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--yellow);
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .btn-wa {
+            background: var(--wa-green);
+            color: white;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+        }
+        .btn-wa:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(37, 211, 102, 0.5); }
+
+        .btn-call {
+            background: var(--light-blue);
+            color: white;
+            box-shadow: 0 8px 25px rgba(22, 134, 217, 0.3);
+        }
+        .btn-call:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(22, 134, 217, 0.5); }
+
+        .btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+        .hero-video-wrapper {
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .video-caption-top {
+            text-align: center;
+            color: white;
+            margin-bottom: 10px;
+            font-weight: 800;
+            font-size: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bounce-arrow {
+            color: var(--yellow);
+            animation: bounceDown 1.5s infinite;
+            width: 24px;
+            height: 24px;
+        }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        .hero-video {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-video iframe {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16/9;
+            border: none;
+        }
+
+        /* ===== STATS BANNER ===== */
+        .stats-banner-section {
+            background: var(--bg-light);
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .stats-banner-text {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--dark-blue);
+            line-height: 1.4;
+        }
+
+        /* ===== SECTION HEADER ===== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 30px;
+            font-weight: 900;
+            color: var(--dark-blue);
+            margin-bottom: 12px;
+            line-height: 1.3;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--yellow);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ===== STEPS ===== */
+        .steps { 
+            padding: 60px 0; 
+            background: var(--white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .step-card {
+            background: var(--white);
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(8, 45, 80, 0.1);
+            border-color: var(--light-blue);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--dark-blue);
+            color: var(--yellow);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            margin: 0 auto 15px;
+            transition: all 0.3s;
+        }
+
+        .step-card:hover .step-number {
+            background: var(--yellow);
+            color: var(--dark-blue);
+            transform: rotate(-8deg) scale(1.1);
+        }
+
+        .step-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            font-size: 14px;
+            color: var(--text-gray);
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        /* ===== FEATURES ===== */
+        .features { 
+            padding: 60px 0; 
+            background: var(--bg-light);
+            box-shadow: inset 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            padding: 25px;
+            background: white;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 15px 40px rgba(8, 45, 80, 0.08);
+            border-color: var(--light-blue);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--light-blue), var(--dark-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .feature-card h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--dark-blue);
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: var(--text-gray);
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .feature-card.highlight {
+            background: linear-gradient(135deg, var(--yellow), #FFD54F);
+            border: none;
+        }
+
+        .feature-card.highlight .feature-icon { background: var(--dark-blue); }
+        .feature-card.highlight h3 { color: var(--dark-blue); }
+        .feature-card.highlight p { color: rgba(8, 45, 80, 0.8); }
+
+        /* ===== PRICING SECTION ===== */
+        .pricing { 
+            padding: 80px 0; 
+            background: var(--darker-blue); 
+            position: relative; 
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
+        }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+        
+        .price-card {
+            background: linear-gradient(180deg, #0F3C66 0%, #082D50 100%);
+            border-radius: 24px;
+            padding: 35px 20px;
+            text-align: center;
+            position: relative;
+            border: 1px solid #1A4A7A;
+            transition: all 0.3s;
+        }
+        
+        .price-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.5); border-color: var(--light-blue); }
+        
+        .price-card.highlight {
+            background: linear-gradient(180deg, #1A4A7A 0%, #0F3C66 100%);
+            border: 2px solid var(--yellow);
+            transform: scale(1.02);
+        }
+        
+        .price-card.highlight:hover { transform: scale(1.02) translateY(-5px); }
+        
+        .badge {
+            position: absolute;
+            top: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            background: #E05252;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(224, 82, 82, 0.4);
+        }
+        
+        .price-card.highlight .badge {
+            background: var(--yellow);
+            color: var(--dark-blue);
+            box-shadow: 0 4px 10px rgba(255, 193, 7, 0.4);
+        }
+
+        .price-title { color: white; font-size: 26px; font-weight: 900; margin-bottom: 5px; }
+        .price-desc { color: var(--yellow); font-size: 15px; font-weight: 700; margin-bottom: 15px; }
+        
+        .price-old {
+            color: #8899A6;
+            font-size: 16px;
+            text-decoration: line-through;
+            display: block;
+            margin-bottom: 2px;
+        }
+        
+        .price-main {
+            color: white;
+            font-size: 55px;
+            font-weight: 900;
+            line-height: 1;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .price-main small { font-size: 16px; font-weight: 600; margin-top: 10px; color: #C5D3E0; }
+        
+        .price-per-wash {
+            color: var(--yellow);
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 10px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 15px;
+        }
+        
+        .price-features { list-style: none; padding: 0; margin: 0; text-align: right; }
+        .price-features li {
+            color: #C5D3E0;
+            font-size: 13px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.5;
+        }
+        .price-features li svg { width: 16px; height: 16px; fill: var(--yellow); flex-shrink: 0; margin-top: 2px; }
+
+        /* ===== FINAL CTA ===== */
+        .final-cta {
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--darker-blue), var(--dark-blue));
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .final-cta-content { position: relative; z-index: 2; }
+
+        .final-cta h2 {
+            font-size: 32px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .final-cta h2 span { color: var(--yellow); }
+
+        .final-cta p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .final-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--darker-blue);
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-content p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .footer-logo {
+            font-size: 20px;
+            font-weight: 900;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== RESPONSIVE (MOBILE OPTIMIZATION) ===== */
+        @media (max-width: 900px) {
+            .hero { padding: 100px 0 50px; }
+            .hero-content { grid-template-columns: 1fr; text-align: center; gap: 20px; }
+            .hero h1 { font-size: 34px; }
+            .hero-desc { margin: 0 auto 20px; font-size: 14px; }
+            .hero-buttons { justify-content: center; }
+            .hero-video-wrapper { margin-top: 10px; }
+            .btn { width: 100%; padding: 12px 20px; font-size: 15px; }
+            
+            .stats-banner-text { font-size: 18px; }
+            
+            .steps-grid, .features-grid { 
+                grid-template-columns: repeat(2, 1fr); 
+                gap: 10px; 
+            }
+            
+            .step-card, .feature-card {
+                padding: 15px 10px;
+            }
+            .step-number, .feature-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 10px;
+                margin-bottom: 10px;
+            }
+            .step-number { font-size: 18px; }
+            .feature-icon svg { width: 20px; height: 20px; }
+            .step-card h3, .feature-card h3 { font-size: 14px; margin-bottom: 5px; }
+            .step-card p, .feature-card p { font-size: 11px; line-height: 1.4; }
+
+            .pricing-grid { grid-template-columns: 1fr; gap: 15px; }
+            
+            .section-header h2 { font-size: 24px; }
+            .final-cta h2 { font-size: 26px; }
+            
+            .price-card { max-width: 350px; margin: 0 auto; }
+            .price-card.highlight { transform: none; }
+            .price-card.highlight:hover { transform: translateY(-5px); }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 28px; }
+            .hero-catchphrase { font-size: 18px; }
+            .nav-logo { font-size: 20px; }
+            .nav-cta span { display: none; }
+            .footer-content { flex-direction: column; text-align: center; }
+            .price-main { font-size: 45px; }
+            .price-main small { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">SOFYA</a>
+            <a href="https://wa.me/201015528855?text=مرحباً%20لقد%20شاهدت%20اعلان%20%22سوفيا%22%20لغسيل%20السيارات%20المتنقل%20اريد%20مزيد%20من%20المعلومات%20للاشتراك" target="_blank" class="nav-cta">
+                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                <span>تواصل معنا</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>تصحي من النوم<br>تلاقيها <span>بتلمع</span></h1>
+                    
+                    <p class="hero-desc">
+                        سوفيا بتوفرلك وقتك، ومجهودك، وفلوسك، عربيتك هتلمع وهي في مكانها من غير ما انت تتحرك ولا عربيتك تتحرك. "سوفيا" بتوصل لمكان ركن عربيتك وبيتم غسيل عربيتك من قبل فنيين محترفين وبتوصلك رسالة علي واتساب بعد الانتهاء.
+                    </p>
+                    
+                    <span class="hero-catchphrase">شوفت راحة كدا قبل كدا ؟</span>
+
+                    <div class="hero-buttons">
+                        <a href="https://wa.me/201015528855?text=مرحباً%20لقد%20شاهدت%20اعلان%20%22سوفيا%22%20لغسيل%20السيارات%20المتنقل%20اريد%20مزيد%20من%20المعلومات%20للاشتراك" target="_blank" class="btn btn-wa">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                            احجز عبر واتساب
+                        </a>
+                        <a href="tel:+201015528855" class="btn btn-call">
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                            تواصل مع خدمة العملاء
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hero-video-wrapper">
+                    <div class="video-caption-top">
+                        <span>شاهد الفيديو التوضيحي للخدمة !</span>
+                        <svg class="bounce-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <polyline points="19 12 12 19 5 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="hero-video">
+                        <iframe src="https://drive.google.com/file/d/1XBoYopwwtUxivJGGUQhJbXQTlupb3DwC/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BANNER -->
+    <section class="stats-banner-section">
+        <div class="container">
+            <div class="stats-banner-text">
+               اكتر من 100+ صاحب عربية وثقو في سوفيا لحد النهاردا ولسه العيلة بتكبر
+            </div>
+        </div>
+    </section>
+
+    <!-- STEPS -->
+    <section class="steps">
+        <div class="container">
+            <div class="section-header">
+                <h2>3 خطوات بسيطة علشان عربيتك تفضل بتلمع طول الشهر</h2>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>اتواصل معانا</h3>
+                    <p>كلمنا علي واتساب او اتصل بخدمة العملاء.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>اختار الباقة</h3>
+                    <p>اختار الباقة المناسبة لاحتياجك.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>هنيجيلك لحد عندك</h3>
+                    <p>فريقنا هيوصل لعربيتك في المواعيد المحددة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>ليه تختار سوفيا؟</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12C2 17.52 6.47 22 11.99 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 11.99 2ZM12.5 7H11V13L16.25 16.15L17 14.92L12.5 12.25V7Z"/></svg></div>
+                    <h3>توفير لوقتك</h3>
+                    <p>مفيش انتظار في طابور المغسلة، مفيش مشوار للمغسلة تاني.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z"/></svg></div>
+                    <h3>مش محتاج تتحرك</h3>
+                    <p>إنت ولا عربيتك هتتحرك، إحنا هنجيلك في مكانك.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M11.8 10.9C9.53 10.31 8.8 9.7 8.8 8.75C8.8 7.66 9.81 6.9 11.5 6.9C13.28 6.9 13.94 7.75 14 9H16.21C16.14 7.28 15.09 5.7 13 5.19V3H10V5.16C8.06 5.58 6.5 6.84 6.5 8.77C6.5 11.08 8.41 12.23 11.2 12.9C13.7 13.5 14.2 14.38 14.2 15.31C14.2 16 13.71 17.1 11.5 17.1C9.44 17.1 8.63 16.18 8.56 15H6.34C6.42 17.15 7.81 18.38 10 18.82V21H13V18.84C15.02 18.47 16.5 17.34 16.5 15.3C16.5 12.44 14.07 11.49 11.8 10.9Z"/></svg></div>
+                    <h3>أفضل قيمة</h3>
+                    <p>أسعار تنافسية، نفس أسعار المغاسل أو أقل، اسعار تصل الي 53 جنية فقط! للغسلة.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M16 11C17.66 11 18.99 9.66 18.99 8C18.99 6.34 17.66 5 16 5C14.34 5 13 6.34 13 8C13 9.66 14.34 11 16 11ZM8 11C9.66 11 10.99 9.66 10.99 8C10.99 6.34 9.66 5 8 5C6.34 5 5 6.34 5 8C5 9.66 6.34 11 8 11ZM8 13C5.67 13 1 14.17 1 16.5V19H15V16.5C15 14.17 10.33 13 8 13ZM16 13C15.71 13 15.38 13.02 15.03 13.05C16.19 13.89 17 15.02 17 16.5V19H23V16.5C23 14.17 18.33 13 16 13Z"/></svg></div>
+                    <h3>فريق محترف</h3>
+                    <p>فنيين محترفيين على أعلى مستوى للتعامل مع سيارتك.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1ZM12 11.99H19C18.47 16.11 15.72 19.78 12 20.93V12H5V6.3L12 3.19V11.99Z"/></svg></div>
+                    <h3>منتجات آمنة</h3>
+                    <p>مواد تنظيف آمنة 100% على دهان السيارة.</p>
+                </div>
+                <div class="feature-card highlight">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 6H16V4C16 2.89 15.11 2 14 2H10C8.89 2 8 2.89 8 4V6H4C2.89 6 2.01 6.89 2.01 8L2 19C2 20.11 2.89 21 4 21H20C21.11 21 22 20.11 22 19V8C22 6.89 21.11 6 20 6ZM14 6H10V4H14V6ZM12 18C9.24 18 7 15.76 7 13C7 10.24 9.24 8 12 8C14.76 8 17 10.24 17 13C17 15.76 14.76 18 12 18ZM11 10V14H14.5L15 13.5L12 11.5V10H11Z"/></svg></div>
+                    <h3>أول غسلة مجاناً</h3>
+                    <p>هدية من سوفيا لما تشترك في أي باقة تناسبك.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20.54 5.23L19.15 3.55C18.88 3.21 18.47 3 18 3H6C5.53 3 5.12 3.21 4.85 3.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V6.5C21 6.02 20.83 5.57 20.54 5.23ZM12 17.5L6.5 12H10V9.5H14V12H17.5L12 17.5ZM5 5H19V5.5L18 6.5H6L5 5.5V5Z"/></svg></div>
+                    <h3>مرونة في الإلغاء</h3>
+                    <p>ممكن تلغي الاشتراك في أي وقت وتسترجع باقي قيمة الاشتراك كاملة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section class="pricing">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 0;">
+                <h2 style="color: white;">باقات سوفيا الشهرية (تصل سعر الغسلة 53جـ فقط!)</h2>
+            </div>
+            
+            <div class="pricing-grid">
+                <!-- باقة برو -->
+                <div class="price-card">
+                    <div class="price-title">برو</div>
+                    <div class="price-desc">4 غسلات شهرياً (يوم في الأسبوع)</div>
+                    
+                    <div class="price-main">
+                        349 <small>جنيه / شهر</small>
+                    </div>
+                    <div class="price-per-wash">سعر الغسلة 87 جنيه داخل الاشتراك</div>
+                    
+                    <ul class="price-features">
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> نفس سعر المغاسل التقليدية ولكن بجودة أفضل</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> متابعة من فريق الدعم بعد كل غسلة</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> يمكنك إلغاء الاشتراك في أي وقت واسترداد ثمن الاشتراك</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> مرونة في تحديد المواعيد حسب جدولك</li>
+                    </ul>
+                </div>
+
+                <!-- باقة برو بلس -->
+                <div class="price-card">
+                    <div class="badge">توفير 150 جنيه</div>
+                    <div class="price-title">برو بلس+</div>
+                    <div class="price-desc">8 غسلات شهرياً (يومين في الأسبوع)</div>
+                    
+                    <span class="price-old">700 جنيه</span>
+                    <div class="price-main">
+                        549 <small>جنيه / شهر</small>
+                    </div>
+                    <div class="price-per-wash">سعر الغسلة 68 جنيه داخل الاشتراك</div>
+                    
+                    <ul class="price-features">
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> هتوفر من باقة (برو) بـ 150 جنيه مع عدد غسلات مضاعف</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> هتوفر 15% من المغاسل التقليدية</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> متابعة من فريق الدعم بعد كل غسلة</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> يمكنك إلغاء الاشتراك في أي وقت واسترداد ثمن الاشتراك</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> مرونة في تحديد المواعيد حسب جدولك</li>
+                    </ul>
+                </div>
+
+                <!-- باقة إيليت ماكس -->
+                <div class="price-card highlight">
+                    <div class="badge">👑 أفضل قيمة</div>
+                    <div class="price-title">إيليت ماكس</div>
+                    <div class="price-desc">13 غسلة شهرياً (غسيل يومي على مدار الشهر)</div>
+                    
+                    <span class="price-old">1137 جنيه</span>
+                    <div class="price-main">
+                        699 <small>جنيه / شهر</small>
+                    </div>
+                    <div class="price-per-wash">سعر الغسلة 53 جنيه داخل الاشتراك</div>
+                    
+                    <ul class="price-features">
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> هتوفر من باقة (برو) بـ 437 جنيه مع غسيل شبه يومي</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> هتوفر 40% من المغاسل التقليدية</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> متابعة من فريق الدعم بعد كل غسلة</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> يمكنك إلغاء الاشتراك في أي وقت واسترداد ثمن الاشتراك</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> مرونة في تحديد المواعيد حسب جدولك</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="final-cta-content">
+                <h2><span>جاهز</span> تخلي عربيتك بتلمع الشهر كله؟</h2>
+                <p>ابدأ دلوقتي واستفد من أول غسلة مجاناً عند اشتراكك في أي باقة.</p>
+                <div class="final-buttons">
+                    <a href="https://wa.me/201015528855?text=مرحباً%20لقد%20شاهدت%20اعلان%20%22سوفيا%22%20لغسيل%20السيارات%20المتنقل%20اريد%20مزيد%20من%20المعلومات%20للاشتراك" target="_blank" class="btn btn-wa">
+                        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                        تواصل عبر واتساب
+                    </a>
+                    <a href="tel:+201015528855" class="btn btn-call">
+                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        اتصل بنا مباشرة
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">SOFYA</div>
+                <p>© 2026 سوفيا. جميع الحقوق محفوظة.</p>
+                <p>العناية بسيارتك.. لحد عندك</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
